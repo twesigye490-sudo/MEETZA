@@ -1,0 +1,217 @@
+/* ============================================================================
+   MEETZA SECTION 3: UPDATES (STATUSES, MY LIKES, WHO LIKES ME, NOTIFICATIONS)
+   FILE: css/updates.css
+   ============================================================================ */
+
+.updates-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: var(--header-height);
+  z-index: 40;
+}
+
+.updates-tab-btn {
+  min-height: 38px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.updates-tab-btn.active {
+  background: linear-gradient(135deg, var(--burgundy), var(--pink));
+  color: #fff;
+}
+
+.updates-panel {
+  display: none;
+  padding: 14px;
+}
+
+.updates-panel.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+/* WhatsApp-style Circular Status List */
+.status-add-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+
+.status-ring-wrap {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  padding: 3px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--border-color);
+}
+
+.status-ring-wrap.unseen {
+  background: linear-gradient(135deg, var(--pink), #f5c451, var(--burgundy-light));
+}
+
+.status-ring-wrap.seen {
+  background: var(--text-muted);
+  opacity: 0.75;
+}
+
+.status-ring-wrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg-card);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+/* Fullscreen Status Viewer */
+.status-viewer {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 550;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.status-viewer.open {
+  display: flex;
+}
+
+.status-progress-bars {
+  display: flex;
+  gap: 4px;
+  padding: 12px 12px 6px;
+}
+
+.status-progress-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.status-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #fff;
+}
+
+.status-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+}
+
+.status-viewer-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.status-viewer-stage img,
+.status-viewer-stage video {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 14px;
+}
+
+.status-text-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.status-viewer-footer {
+  padding: 12px 14px 22px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+}
+
+/* Likes & Who Likes Me Grid */
+.likes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mini-profile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.mini-profile-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.mini-profile-card.blurred img {
+  filter: blur(16px);
+  transform: scale(1.08);
+}
+
+.mini-profile-body {
+  padding: 10px;
+}
+
+/* Notifications List */
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.notif-item.unread {
+  border-color: var(--pink);
+  background: rgba(255, 77, 136, 0.08);
+}
