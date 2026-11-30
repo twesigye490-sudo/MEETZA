@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b0f2b" />
+  <title>Terms, Privacy &amp; Safety — MEETZA</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-header">
+      <a href="javascript:history.back()" class="icon-btn" aria-label="Back">←</a>
+      <div class="brand-logo"><span class="brand-mark">M</span><span>MEETZA</span></div>
+      <button type="button" class="icon-btn" onclick="window.Meetza.toggleTheme()">◐</button>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin-bottom: 10px;">Terms of Service &amp; 18+ Policy</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px;">
+        <strong>Strict 18+ Requirement:</strong> You must be at least 18 years old to register or use MEETZA. Underage accounts are strictly prohibited and immediately terminated.
+      </p>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px;">
+        <strong>Respectful Conduct:</strong> Harassment, hate speech, impersonation, scams, non-consensual content, or illegal activity will result in immediate account suspension or permanent ban.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin-bottom: 10px;">Privacy Policy</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px;">
+        <strong>Private Data Protection:</strong> Your email address, phone number, and exact GPS coordinates are never displayed publicly to other members. Approximate distance is calculated securely without exposing residential coordinates.
+      </p>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px;">
+        <strong>Browser Screenshot Notice:</strong> While MEETZA protects your data using Supabase Row Level Security and private storage access, web browsers cannot technically guarantee complete screenshot prevention on user devices. Please share personal photos responsibly.
+      </p>
+      <p style="color: var(--text-secondary); font-size: 0.9rem;">
+        <strong>Account Deletion:</strong> You may permanently delete your account and associated profile data at any time from your Profile Settings.
+      </p>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase.js"></script>
+</body>
+</html>

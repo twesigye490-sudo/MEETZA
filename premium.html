@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6b0f2b" />
+  <title>Premium &amp; About Us — MEETZA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/updates.css" />
+  <link rel="stylesheet" href="./css/premium.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="./home.html" class="brand-logo">
+      <span class="brand-mark">M</span>
+      <span>MEETZA</span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="btn-theme-toggle" title="Toggle Theme">◐</button>
+      <a href="./profile.html" class="icon-btn" title="My Profile">👤</a>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- 2 Main Internal Tabs -->
+    <div class="updates-tabs" style="grid-template-columns: repeat(2, 1fr);">
+      <button type="button" class="updates-tab-btn active" data-ptab="membership">👑 Premium</button>
+      <button type="button" class="updates-tab-btn" data-ptab="creator">✦ About Us &amp; Creator</button>
+    </div>
+
+    <!-- TAB A: PREMIUM MEMBERSHIP -->
+    <section class="updates-panel active" id="panel-membership">
+      <div class="premium-hero">
+        <span class="pill-tag" style="background:rgba(255,255,255,0.18); color:#fff; border-color:rgba(255,255,255,0.3);">
+          MEETZA GOLD EXPERIENCE
+        </span>
+        <div class="premium-price-tag">UGX 15,000</div>
+        <div class="premium-duration">Full access for <strong>45 Days</strong></div>
+        <p id="sub-status-banner" style="margin-top:12px; font-size:0.86rem; background:rgba(0,0,0,0.28); padding:8px 12px; border-radius:12px;">
+          Checking your membership status...
+        </p>
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+          <button type="button" id="btn-claim-trial" class="btn btn-primary btn-full" style="background:#fff; color:var(--burgundy-deep); display:none;">
+            🎁 Activate 7-Day Free Introductory Trial
+          </button>
+          <button type="button" id="btn-boost-profile" class="btn btn-secondary btn-full" style="display:none;">
+            🚀 Boost My Profile Visibility (24h)
+          </button>
+        </div>
+      </div>
+
+      <!-- Free vs Premium Benefits Comparison -->
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:10px;">Free vs. Premium Benefits</h3>
+        <div class="benefit-row" style="font-weight:700; color:var(--text-muted); font-size:0.76rem;">
+          <span>FEATURE</span>
+          <div class="benefit-badges"><span>FREE</span><span style="color:var(--pink);">PREMIUM</span></div>
+        </div>
+        <div id="benefits-list"></div>
+      </div>
+
+      <!-- Future Payment Gateways (Honest Status) -->
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:6px;">Upgrade Membership</h3>
+        <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:10px;">
+          Supported local &amp; international payment methods planned via <strong>Flutterwave</strong> &amp; <strong>Pesapal</strong>:
+        </p>
+        <div class="payment-methods-grid">
+          <button type="button" class="pay-chip future-pay-btn">📱 MTN Mobile Money</button>
+          <button type="button" class="pay-chip future-pay-btn">📱 Airtel Money</button>
+          <button type="button" class="pay-chip future-pay-btn">💳 Visa</button>
+          <button type="button" class="pay-chip future-pay-btn">💳 Mastercard</button>
+          <button type="button" class="pay-chip future-pay-btn">🌐 PayPal</button>
+        </div>
+        <p id="payment-notice" style="font-size:0.78rem; color:var(--text-muted); margin-top:10px;">
+          Automated payment processing is not yet connected during initial launch. Use your 7-day free trial or invite 5 friends below to unlock 100% Premium for free!
+        </p>
+      </div>
+
+      <!-- 5-Friend Referral Reward System -->
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:4px;">Invite 5 Friends = 100% Free Premium 🎁</h3>
+        <p style="font-size:0.84rem; color:var(--text-secondary);">
+          Share your unique link. When 5 friends register using your link, you automatically unlock 45 days of Meetza Premium!
+        </p>
+        <div class="referral-progress-track">
+          <div class="referral-progress-fill" id="referral-progress-fill"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:12px;">
+          <strong id="referral-count-label">0 / 5 validated referrals</strong>
+          <span id="my-ref-code-badge" style="color:var(--pink); font-weight:700;"></span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" id="btn-copy-ref-link" class="btn btn-secondary btn-sm">📋 Copy Invite Link</button>
+          <button type="button" id="btn-share-ref-wa" class="btn btn-primary btn-sm">💬 Share on WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Profile Visitor History (Premium Feature) -->
+      <div class="card">
+        <h3 style="margin-bottom:8px;">Recent Profile Visitors 👀</h3>
+        <div id="visitor-history-list" style="font-size:0.84rem; color:var(--text-muted);">
+          Loading visitor history...
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB B: ABOUT US / CREATOR PROFILE -->
+    <section class="updates-panel" id="panel-creator">
+      <div class="card creator-card">
+        <div class="creator-photo-wrap">
+          <img
+            id="creator-photo"
+            src="./assets/image2.jpg"
+            alt="Founder of Meetza"
+            onerror="this.src=window.Meetza.DEFAULT_AVATAR;"
+          />
+        </div>
+        <span class="pill-tag" style="margin-bottom:8px;">Founder &amp; Creator of MEETZA</span>
+        <h2 id="creator-name" style="margin-top:6px;">Meetza Founder</h2>
+        <p id="creator-bio" style="font-size:0.9rem; color:var(--text-secondary); margin:12px 0 18px; line-height:1.6;"></p>
+
+        <a id="btn-chat-creator" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" style="margin-bottom:14px;">
+          💬 CHAT WITH CREATOR
+        </a>
+
+        <div class="social-links-grid">
+          <a id="link-facebook" href="#" target="_blank" rel="noopener noreferrer" class="social-link-btn">📘 Facebook</a>
+          <a id="link-tiktok" href="#" target="_blank" rel="noopener noreferrer" class="social-link-btn">🎵 TikTok</a>
+          <a id="link-instagram" href="#" target="_blank" rel="noopener noreferrer" class="social-link-btn">📸 Instagram</a>
+          <a id="link-email" href="#" class="social-link-btn">✉️ Email</a>
+          <a id="link-portfolio" href="#" target="_blank" rel="noopener noreferrer" class="social-link-btn" style="grid-column:1/-1;">🌐 My Portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="./home.html" class="nav-item">
+      <span class="nav-icon">🔥</span>
+      <span>Home</span>
+    </a>
+    <a href="./chats.html" class="nav-item">
+      <span class="nav-icon">💬</span>
+      <span>Chats</span>
+      <span class="nav-badge" id="nav-chat-badge">0</span>
+    </a>
+    <a href="./updates.html" class="nav-item">
+      <span class="nav-icon">✨</span>
+      <span>Updates</span>
+      <span class="nav-badge" id="nav-updates-badge">0</span>
+    </a>
+    <a href="./premium.html" class="nav-item active">
+      <span class="nav-icon">👑</span>
+      <span>Premium</span>
+    </a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase.js"></script>
+  <script src="./js/premium.js"></script>
+</body>
+</html>

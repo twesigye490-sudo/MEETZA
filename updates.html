@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6b0f2b" />
+  <title>Updates — MEETZA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/updates.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="./home.html" class="brand-logo">
+      <span class="brand-mark">M</span>
+      <span>Updates</span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="btn-theme-toggle" title="Toggle Theme">◐</button>
+      <a href="./profile.html" class="icon-btn" title="My Profile">👤</a>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- 4 Internal Tabs -->
+    <div class="updates-tabs">
+      <button type="button" class="updates-tab-btn active" data-utab="status">Status</button>
+      <button type="button" class="updates-tab-btn" data-utab="mylikes">My Likes</button>
+      <button type="button" class="updates-tab-btn" data-utab="wholikesme">Likes Me</button>
+      <button type="button" class="updates-tab-btn" data-utab="notifications">Alerts <span id="notif-tab-count"></span></button>
+    </div>
+
+    <!-- TAB A: STATUS -->
+    <section class="updates-panel active" id="panel-status">
+      <div class="status-add-card">
+        <div class="status-ring-wrap" id="my-status-ring">
+          <img id="my-status-avatar" src="" alt="My Status" />
+        </div>
+        <div style="flex:1; min-width:0;">
+          <strong style="font-size:0.96rem;">My Status</strong>
+          <p id="my-status-sub" style="font-size:0.78rem; color:var(--text-muted);">Share a 24-hour photo, video, or text update</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-new-text-status">Aa</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-new-media-status">+ Media</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h4 style="font-size:0.86rem; color:var(--text-secondary);">Recent Updates (Contacts)</h4>
+        <span style="font-size:0.74rem; color:var(--text-muted);">Disappear in 24h</span>
+      </div>
+
+      <div id="statuses-list">
+        <div class="skeleton" style="height:70px; margin-bottom:10px;"></div>
+        <div class="skeleton" style="height:70px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB B: MY LIKES -->
+    <section class="updates-panel" id="panel-mylikes">
+      <h4 style="margin-bottom:12px; font-size:0.92rem; color:var(--text-secondary);">People You Liked</h4>
+      <div id="my-likes-container" class="likes-grid"></div>
+    </section>
+
+    <!-- TAB C: WHO LIKES ME -->
+    <section class="updates-panel" id="panel-wholikesme">
+      <div id="who-likes-me-banner" class="card" style="margin-bottom:14px; display:none;"></div>
+      <div id="who-likes-me-container" class="likes-grid"></div>
+    </section>
+
+    <!-- TAB D: NOTIFICATIONS -->
+    <section class="updates-panel" id="panel-notifications">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h4 style="font-size:0.92rem; color:var(--text-secondary);">Activity &amp; Alerts</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-mark-all-read">Mark all read ✓</button>
+      </div>
+      <div id="notifications-list"></div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="./home.html" class="nav-item">
+      <span class="nav-icon">🔥</span>
+      <span>Home</span>
+    </a>
+    <a href="./chats.html" class="nav-item">
+      <span class="nav-icon">💬</span>
+      <span>Chats</span>
+      <span class="nav-badge" id="nav-chat-badge">0</span>
+    </a>
+    <a href="./updates.html" class="nav-item active">
+      <span class="nav-icon">✨</span>
+      <span>Updates</span>
+      <span class="nav-badge" id="nav-updates-badge">0</span>
+    </a>
+    <a href="./premium.html" class="nav-item">
+      <span class="nav-icon">👑</span>
+      <span>Premium</span>
+    </a>
+  </nav>
+
+  <!-- Create Media Status Modal -->
+  <div class="modal-backdrop" id="media-status-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Post Photo / Video Status</h3>
+        <button type="button" class="icon-btn" id="close-media-status-modal">✕</button>
+      </div>
+      <input type="file" id="status-media-input" accept="image/*,video/*" class="form-control" style="padding:10px; margin-bottom:12px;" />
+      <div class="form-group">
+        <label class="form-label" for="media-status-caption">Caption (Optional)</label>
+        <input type="text" id="media-status-caption" class="form-control" maxlength="200" placeholder="Add a caption..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="media-status-audience">Who can see this?</label>
+        <select id="media-status-audience" class="form-control">
+          <option value="contacts">People I've Chatted With (Default)</option>
+          <option value="matches">Mutual Matches Only</option>
+          <option value="all">Everyone on Meetza</option>
+        </select>
+      </div>
+      <button type="button" id="btn-publish-media-status" class="btn btn-primary btn-full">Share Status (24h)</button>
+    </div>
+  </div>
+
+  <!-- Create Text Status Modal -->
+  <div class="modal-backdrop" id="text-status-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Post Text Status</h3>
+        <button type="button" class="icon-btn" id="close-text-status-modal">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="text-status-body">Your Update</label>
+        <textarea id="text-status-body" class="form-control" maxlength="400" placeholder="What's on your mind today?"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="text-status-color">Background Color</label>
+        <select id="text-status-color" class="form-control">
+          <option value="#6b0f2b">Luxury Burgundy</option>
+          <option value="#1a1224">Obsidian Night</option>
+          <option value="#b81d52">Elegant Rose</option>
+          <option value="#0f5132">Emerald</option>
+          <option value="#1e3a8a">Royal Blue</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="text-status-audience">Who can see this?</label>
+        <select id="text-status-audience" class="form-control">
+          <option value="contacts">People I've Chatted With (Default)</option>
+          <option value="matches">Mutual Matches Only</option>
+          <option value="all">Everyone on Meetza</option>
+        </select>
+      </div>
+      <button type="button" id="btn-publish-text-status" class="btn btn-primary btn-full">Share Text Status (24h)</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Status Viewer -->
+  <div class="status-viewer" id="status-viewer">
+    <div>
+      <div class="status-progress-bars" id="status-progress-bars"></div>
+      <div class="status-viewer-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img id="viewer-avatar" src="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;" alt="" />
+          <div>
+            <div id="viewer-name" style="font-weight:700;">Name</div>
+            <div id="viewer-time" style="font-size:0.74rem; opacity:0.75;">Just now</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-status-viewers" style="display:none;">👁️ 0</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-delete-status" style="display:none;">🗑</button>
+          <button type="button" class="icon-btn" id="btn-close-viewer">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-viewer-stage" id="status-viewer-stage"></div>
+
+    <div class="status-viewer-footer" id="status-viewer-footer">
+      <p id="viewer-caption" style="text-align:center; margin-bottom:10px; font-size:0.9rem;"></p>
+      <div id="status-reply-controls" style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="icon-btn status-react-btn" data-emoji="❤️">❤️</button>
+        <button type="button" class="icon-btn status-react-btn" data-emoji="🔥">🔥</button>
+        <button type="button" class="icon-btn status-react-btn" data-emoji="😍">😍</button>
+        <input type="text" id="status-reply-input" class="form-control" style="min-height:40px; border-radius:999px;" placeholder="Reply to status..." />
+        <button type="button" id="btn-send-status-reply" class="btn btn-primary btn-sm">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Viewers List Modal (Owner Only) -->
+  <div class="modal-backdrop" id="viewers-list-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Viewed By</h3>
+        <button type="button" class="icon-btn" id="close-viewers-modal">✕</button>
+      </div>
+      <div id="viewers-list-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase.js"></script>
+  <script src="./js/updates.js"></script>
+</body>
+</html>

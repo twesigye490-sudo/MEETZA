@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6b0f2b" />
+  <title>My Profile &amp; Safety — MEETZA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="./home.html" class="icon-btn" aria-label="Back to Home">←</a>
+    <div class="brand-logo"><span class="brand-mark">M</span><span>My Profile</span></div>
+    <button type="button" class="icon-btn" id="btn-theme-toggle" title="Toggle Theme">◐</button>
+  </header>
+
+  <main class="app-shell" style="padding-left:14px; padding-right:14px;">
+    <!-- Profile Summary Header -->
+    <section class="card" style="margin-top:14px; text-align:center;">
+      <img id="my-avatar-preview" src="" alt="Me" style="width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 10px;border:3px solid var(--pink);" />
+      <h2 id="my-name-heading">Loading...</h2>
+      <p id="my-sub-heading" style="color:var(--text-muted); font-size:0.84rem; margin-bottom:10px;"></p>
+      <div id="verification-status-pill" class="pill-tag">Checking verification...</div>
+      <div id="admin-link-wrap" style="margin-top:12px; display:none;">
+        <a href="./admin.html" class="btn btn-outline btn-sm">🛡️ Open Admin Dashboard</a>
+      </div>
+    </section>
+
+    <!-- 6-Photo Gallery Manager -->
+    <section class="card" style="margin-top:14px;">
+      <h3 style="margin-bottom:4px;">My Photos (Up to 6)</h3>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
+        Tap any photo to make it your Primary photo, or tap ✕ to remove it.
+      </p>
+      <input type="file" id="profile-photo-input" accept="image/*" style="display:none;" />
+      <div class="photo-upload-grid" id="my-photos-grid"></div>
+      <button type="button" id="btn-add-gallery-photo" class="btn btn-secondary btn-full btn-sm" style="margin-top:12px;">
+        📷 Upload Photo from Gallery
+      </button>
+    </section>
+
+    <!-- Photo Verification Workflow -->
+    <section class="card" style="margin-top:14px;" id="verification-section">
+      <h3 style="margin-bottom:6px;">Photo Verification ✓</h3>
+      <p id="verify-desc" style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:12px;">
+        Submit a clear selfie holding two fingers up (peace sign) or looking straight at your camera. An administrator will review it before awarding your verified badge.
+      </p>
+      <input type="file" id="verify-selfie-input" accept="image/*" capture="user" style="display:none;" />
+      <button type="button" id="btn-submit-verification" class="btn btn-primary btn-full btn-sm">
+        🤳 Take / Upload Verification Selfie
+      </button>
+    </section>
+
+    <!-- Edit Profile Details -->
+    <section class="card" style="margin-top:14px;">
+      <h3 style="margin-bottom:12px;">Edit Profile Details</h3>
+      <form id="edit-profile-form">
+        <div class="form-group">
+          <label class="form-label" for="edit-name">Full Name</label>
+          <input type="text" id="edit-name" class="form-control" maxlength="80" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-country">Country</label>
+          <select id="edit-country" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-city">City / Town</label>
+          <input type="text" id="edit-city" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-intentions">What are you looking for?</label>
+          <select id="edit-intentions" class="form-control">
+            <option value="Serious relationship">Serious relationship</option>
+            <option value="Marriage">Marriage</option>
+            <option value="Dating">Dating</option>
+            <option value="Friendship">Friendship</option>
+            <option value="Casual dating">Casual dating</option>
+            <option value="Still figuring things out">Still figuring things out</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Interested In (Gender Preferences)</label>
+          <div class="chip-grid" id="edit-gender-prefs">
+            <button type="button" class="choice-chip" data-val="Male">Male</button>
+            <button type="button" class="choice-chip" data-val="Female">Female</button>
+            <button type="button" class="choice-chip" data-val="Non-binary">Non-binary</button>
+            <button type="button" class="choice-chip" data-val="Other">Other</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-bio">Biography</label>
+          <textarea id="edit-bio" class="form-control" maxlength="600"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">My Interests</label>
+          <div class="chip-grid" id="edit-interests-chips"></div>
+        </div>
+        <button type="submit" id="btn-save-profile" class="btn btn-primary btn-full">Save Profile Changes</button>
+      </form>
+    </section>
+
+    <!-- Privacy & Visibility Controls -->
+    <section class="card" style="margin-top:14px;">
+      <h3 style="margin-bottom:10px;">Privacy &amp; Safety Controls</h3>
+      <label style="display:flex; justify-content:space-between; align-items:center; padding:8px 0;">
+        <span>Show Online Status</span>
+        <input type="checkbox" id="set-online" />
+      </label>
+      <label style="display:flex; justify-content:space-between; align-items:center; padding:8px 0;">
+        <span>Show Last Seen Time</span>
+        <input type="checkbox" id="set-last-seen" />
+      </label>
+      <label style="display:flex; justify-content:space-between; align-items:center; padding:8px 0;">
+        <span>Show Approximate Distance</span>
+        <input type="checkbox" id="set-distance" />
+      </label>
+      <label style="display:flex; justify-content:space-between; align-items:center; padding:8px 0;">
+        <span>Show My Age</span>
+        <input type="checkbox" id="set-age" />
+      </label>
+      <label style="display:flex; justify-content:space-between; align-items:center; padding:8px 0;">
+        <span>Discoverable in Home Feed</span>
+        <input type="checkbox" id="set-discoverable" />
+      </label>
+      <button type="button" id="btn-save-privacy" class="btn btn-secondary btn-full btn-sm" style="margin-top:10px;">
+        Save Privacy Settings
+      </button>
+    </section>
+
+    <!-- Blocked Users -->
+    <section class="card" style="margin-top:14px;">
+      <h3 style="margin-bottom:8px;">Blocked Users</h3>
+      <div id="blocked-users-list" style="font-size:0.86rem; color:var(--text-muted);">Loading...</div>
+    </section>
+
+    <!-- Account Actions -->
+    <section class="card" style="margin-top:14px; margin-bottom:20px; display:flex; flex-direction:column; gap:10px;">
+      <a href="./legal.html" class="btn btn-secondary btn-full btn-sm">📄 Terms of Service &amp; Privacy Policy</a>
+      <button type="button" id="btn-logout" class="btn btn-secondary btn-full">Log Out</button>
+      <button type="button" id="btn-delete-account" class="btn btn-danger btn-full btn-sm">Delete My Account &amp; Data</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="./home.html" class="nav-item"><span class="nav-icon">🔥</span><span>Home</span></a>
+    <a href="./chats.html" class="nav-item"><span class="nav-icon">💬</span><span>Chats</span><span class="nav-badge" id="nav-chat-badge">0</span></a>
+    <a href="./updates.html" class="nav-item"><span class="nav-icon">✨</span><span>Updates</span><span class="nav-badge" id="nav-updates-badge">0</span></a>
+    <a href="./premium.html" class="nav-item"><span class="nav-icon">👑</span><span>Premium</span></a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase.js"></script>
+  <script src="./js/profile.js"></script>
+</body>
+</html>

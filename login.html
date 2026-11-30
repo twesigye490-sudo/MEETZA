@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6b0f2b" />
+  <title>Log In — MEETZA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-header">
+      <a href="./index.html" class="icon-btn" aria-label="Back">←</a>
+      <div class="brand-logo">
+        <span class="brand-mark">M</span>
+        <span>MEETZA</span>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle Theme">◐</button>
+    </div>
+
+    <div class="auth-card">
+      <h2 style="margin-bottom: 4px;">Welcome Back</h2>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">
+        Sign in to continue your conversations and matches.
+      </p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-email">Email</button>
+        <button type="button" class="auth-tab" id="tab-phone">Phone Number</button>
+      </div>
+
+      <!-- Email Login Form -->
+      <form id="email-login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required />
+        </div>
+        <div style="text-align: right; margin-bottom: 16px;">
+          <button type="button" id="btn-forgot-password" style="background:none;border:none;color:var(--pink);font-size:0.84rem;font-weight:600;cursor:pointer;">
+            Forgot password?
+          </button>
+        </div>
+        <button type="submit" id="btn-login-email" class="btn btn-primary btn-full">
+          Log In to Meetza
+        </button>
+      </form>
+
+      <!-- Phone OTP Login Form -->
+      <form id="phone-login-form" style="display: none;">
+        <div class="age-banner" style="margin-top:0; margin-bottom:14px;">
+          Note: Phone SMS sign-in requires an active SMS provider (Twilio/MessageBird) in Supabase. If unavailable, use Email or Google below.
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-phone">Phone Number (with country code)</label>
+          <input type="tel" id="login-phone" class="form-control" placeholder="+256700000000" required />
+        </div>
+        <div class="form-group" id="phone-otp-group" style="display: none;">
+          <label class="form-label" for="login-otp">6-Digit SMS Code</label>
+          <input type="text" id="login-otp" class="form-control" placeholder="123456" maxlength="6" />
+        </div>
+        <button type="button" id="btn-send-otp" class="btn btn-primary btn-full">Send SMS Code</button>
+        <button type="button" id="btn-verify-otp" class="btn btn-primary btn-full" style="display:none;margin-top:8px;">Verify &amp; Log In</button>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <button type="button" id="btn-google-login" class="google-btn">
+        <span>G</span>
+        <span>Continue with Google</span>
+      </button>
+
+      <p style="text-align:center; margin-top:20px; font-size:0.88rem; color:var(--text-secondary);">
+        Don't have an account? <a href="./signup.html" style="font-weight:700;">Create Account</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-backdrop" id="forgot-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Reset Password</h3>
+        <button type="button" class="icon-btn" id="close-forgot-modal">✕</button>
+      </div>
+      <form id="forgot-form">
+        <div class="form-group">
+          <label class="form-label" for="reset-email">Enter your account email</label>
+          <input type="email" id="reset-email" class="form-control" placeholder="you@example.com" required />
+        </div>
+        <button type="submit" id="btn-send-reset" class="btn btn-primary btn-full">Send Reset Link</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+</html>

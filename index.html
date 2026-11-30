@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6b0f2b" />
+  <title>MEETZA — Meet people. Make connections.</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+  <main class="welcome-screen">
+    <!-- User-uploaded opening photograph (gracefully hides if missing) -->
+    <img
+      src="./assets/image1.jpg"
+      alt="Welcome to MEETZA"
+      class="welcome-bg"
+      onerror="this.style.display='none';"
+    />
+    <div class="welcome-overlay"></div>
+
+    <div class="welcome-top-bar">
+      <div class="brand-logo">
+        <span class="brand-mark">M</span>
+        <span>MEETZA</span>
+      </div>
+      <span class="welcome-badge">18+ Only • Safe Space</span>
+    </div>
+
+    <section class="welcome-content">
+      <h1 class="welcome-title">
+        Find <span>Real</span> Connections Near You.
+      </h1>
+      <p class="welcome-subtitle">
+        Meet people. Make connections. Find your person. Built for Uganda, East Africa, and the world.
+      </p>
+
+      <div class="welcome-actions">
+        <a href="./signup.html" class="btn btn-primary btn-full" id="btn-get-started">
+          LET'S GET STARTED →
+        </a>
+        <div class="welcome-login-link">
+          Already have an account? <a href="./login.html">Log In</a>
+        </div>
+        <div class="welcome-login-link" style="font-size: 0.76rem; opacity: 0.75;">
+          By continuing, you confirm you are 18+ and agree to our
+          <a href="./legal.html">Terms &amp; Privacy Policy</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase.js"></script>
+  <script>
+    (async function () {
+      // Save referral code from URL (?ref=MTZ12345) if user arrived via invite link
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref');
+      if (ref) {
+        localStorage.setItem('meetza_ref_code', ref.trim().toUpperCase());
+        const startBtn = document.getElementById('btn-get-started');
+        if (startBtn) startBtn.href = './signup.html?ref=' + encodeURIComponent(ref.trim());
+      }
+
+      // If user already has an active session, take them straight inside
+      const sb = window.Meetza.initSupabase();
+      if (sb) {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session && session.user) {
+          window.location.href = './home.html';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

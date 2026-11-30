@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6b0f2b" />
+  <title>Create Account — MEETZA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-header">
+      <a href="./index.html" class="icon-btn" aria-label="Back">←</a>
+      <div class="brand-logo"><span class="brand-mark">M</span><span>MEETZA</span></div>
+      <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle Theme">◐</button>
+    </div>
+
+    <div class="auth-card">
+      <div class="step-progress" id="step-progress">
+        <div class="step-bar active"></div>
+        <div class="step-bar"></div>
+        <div class="step-bar"></div>
+        <div class="step-bar"></div>
+      </div>
+
+      <!-- STEP 1: ACCOUNT CREDENTIALS -->
+      <section class="signup-step active" data-step="1">
+        <h2 style="margin-bottom: 4px;">Create Your Account</h2>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px;">
+          Step 1 of 4 • Safe, private &amp; strictly 18+
+        </p>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="reg-tab-email">Email</button>
+          <button type="button" class="auth-tab" id="reg-tab-phone">Phone</button>
+        </div>
+
+        <div id="reg-email-fields">
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password (min 6 characters)</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="Create a strong password" minlength="6" />
+          </div>
+        </div>
+
+        <div id="reg-phone-fields" style="display: none;">
+          <div class="age-banner" style="margin-top:0; margin-bottom:12px;">
+            Note: Phone SMS OTP requires a paid SMS provider connected in Supabase. Use Email or Google for free instant registration.
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">Phone Number (with country code)</label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="+256700000000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-referral">Referral Code (Optional)</label>
+          <input type="text" id="reg-referral" class="form-control" placeholder="e.g. MTZ48291" />
+        </div>
+
+        <button type="button" id="btn-step1-next" class="btn btn-primary btn-full">
+          Continue →
+        </button>
+
+        <div class="divider">OR</div>
+
+        <button type="button" id="btn-google-signup" class="google-btn">
+          <span>G</span>
+          <span>Sign Up with Google</span>
+        </button>
+
+        <p style="text-align:center; margin-top:16px; font-size:0.86rem; color:var(--text-secondary);">
+          Already registered? <a href="./login.html" style="font-weight:700;">Log In</a>
+        </p>
+      </section>
+
+      <!-- STEP 2: BASIC IDENTITY & 3-SELECTOR 18+ BIRTHDAY -->
+      <section class="signup-step" data-step="2">
+        <h2 style="margin-bottom: 4px;">About You</h2>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px;">
+          Step 2 of 4 • Tell people who you are
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" class="form-control" placeholder="Your full name" maxlength="80" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-gender">Gender</label>
+          <select id="reg-gender" class="form-control">
+            <option value="">Select your gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Non-binary">Non-binary</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Date of Birth (Strictly 18+)</label>
+          <div class="dob-grid">
+            <select id="dob-day" class="form-control" aria-label="Birth Day">
+              <option value="">Day</option>
+            </select>
+            <select id="dob-month" class="form-control" aria-label="Birth Month">
+              <option value="">Month</option>
+            </select>
+            <select id="dob-year" class="form-control" aria-label="Birth Year">
+              <option value="">Year</option>
+            </select>
+          </div>
+          <div id="age-feedback" class="age-banner">
+            Select Day, Month, and Year. You must be at least 18 years old.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-country">Country</label>
+          <select id="reg-country" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-city">City / Town</label>
+          <input type="text" id="reg-city" class="form-control" placeholder="e.g. Kampala, Entebbe, Nairobi" />
+        </div>
+
+        <div class="form-group">
+          <button type="button" id="btn-detect-gps" class="btn btn-secondary btn-sm">
+            📍 Add Approximate Location (Optional)
+          </button>
+          <small id="gps-status" style="display:block; margin-top:6px; color:var(--text-muted); font-size:0.76rem;">
+            Optional. Exact GPS coordinates are never shown publicly.
+          </small>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn btn-secondary" id="btn-step2-back">← Back</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" id="btn-step2-next">Continue →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: INTENTIONS, PREFERENCES, BIO & INTERESTS -->
+      <section class="signup-step" data-step="3">
+        <h2 style="margin-bottom: 4px;">Preferences &amp; Interests</h2>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px;">
+          Step 3 of 4 • Help us match you better
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-intentions">What are you looking for?</label>
+          <select id="reg-intentions" class="form-control">
+            <option value="Serious relationship">Serious relationship</option>
+            <option value="Marriage">Marriage</option>
+            <option value="Dating">Dating</option>
+            <option value="Friendship">Friendship</option>
+            <option value="Casual dating">Casual dating</option>
+            <option value="Still figuring things out">Still figuring things out</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Show me (Gender Preferences)</label>
+          <div class="chip-grid" id="gender-pref-chips">
+            <button type="button" class="choice-chip selected" data-val="Male">Male</button>
+            <button type="button" class="choice-chip selected" data-val="Female">Female</button>
+            <button type="button" class="choice-chip" data-val="Non-binary">Non-binary</button>
+            <button type="button" class="choice-chip" data-val="Other">Other</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-bio">Short Biography</label>
+          <textarea id="reg-bio" class="form-control" maxlength="600" placeholder="Write something genuine about yourself, your vibe, or what makes you smile..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Your Interests (Choose at least 1)</label>
+          <div class="chip-grid" id="interests-chips"></div>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn btn-secondary" id="btn-step3-back">← Back</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" id="btn-step3-next">Continue →</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: GALLERY PHOTO UPLOAD (UP TO 6 PHOTOS) -->
+      <section class="signup-step" data-step="4">
+        <h2 style="margin-bottom: 4px;">Add Your Photos</h2>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;">
+          Step 4 of 4 • Upload up to 6 photos directly from your phone gallery. Tap any uploaded photo to set it as Primary.
+        </p>
+
+        <input type="file" id="gallery-file-input" accept="image/*" multiple style="display: none;" />
+
+        <div class="photo-upload-grid" id="photo-upload-grid"></div>
+
+        <button type="button" id="btn-pick-photos" class="btn btn-secondary btn-full" style="margin-top: 14px;">
+          📷 Choose Photos from Gallery
+        </button>
+
+        <label style="display:flex; align-items:flex-start; gap:10px; margin-top:16px; font-size:0.82rem; color:var(--text-secondary); cursor:pointer;">
+          <input type="checkbox" id="reg-terms-check" style="margin-top:3px; width:18px; height:18px;" />
+          <span>
+            I confirm that I am at least <strong>18 years old</strong> and agree to MEETZA's
+            <a href="./legal.html" target="_blank">Terms of Service &amp; Privacy Policy</a>.
+          </span>
+        </label>
+
+        <div class="step-nav">
+          <button type="button" class="btn btn-secondary" id="btn-step4-back">← Back</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" id="btn-finish-signup">
+            Complete Registration ✓
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase.js"></script>
+  <script src="./js/signup.js"></script>
+</body>
+</html>

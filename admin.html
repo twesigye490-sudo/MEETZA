@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6b0f2b" />
+  <title>Admin Dashboard — MEETZA</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body>
+  <header class="app-header" style="max-width: 900px;">
+    <a href="./home.html" class="icon-btn" aria-label="Back to App">←</a>
+    <div class="brand-logo"><span class="brand-mark">M</span><span>Admin Panel</span></div>
+    <button type="button" class="icon-btn" id="btn-theme-toggle" title="Toggle Theme">◐</button>
+  </header>
+
+  <main class="admin-container" id="admin-main" style="display:none;">
+    <!-- Platform Statistics Grid -->
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-value" id="stat-total-users">0</div>
+        <div class="stat-label">Registered Users</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="stat-active-users">0</div>
+        <div class="stat-label">Active (24h)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="stat-new-users">0</div>
+        <div class="stat-label">New (7 Days)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="stat-premium-users">0</div>
+        <div class="stat-label">Premium Active</div>
+      </div>
+    </section>
+
+    <!-- Admin Section Tabs -->
+    <div class="admin-tabs">
+      <button type="button" class="quick-pill active" data-atab="users">👥 Users</button>
+      <button type="button" class="quick-pill" data-atab="reports">⚠ Safety Reports (<span id="pending-reports-count">0</span>)</button>
+      <button type="button" class="quick-pill" data-atab="verifications">✓ Verifications (<span id="pending-verify-count">0</span>)</button>
+      <button type="button" class="quick-pill" data-atab="announcements">📢 Announcements</button>
+    </div>
+
+    <!-- Users Management Tab -->
+    <section id="atab-users">
+      <div class="form-group">
+        <input type="search" id="admin-user-search" class="form-control" placeholder="Search users by name, city, or country..." />
+      </div>
+      <div id="admin-users-list"></div>
+    </section>
+
+    <!-- Safety Reports Tab -->
+    <section id="atab-reports" style="display:none;">
+      <div id="admin-reports-list"></div>
+    </section>
+
+    <!-- Photo Verifications Tab -->
+    <section id="atab-verifications" style="display:none;">
+      <div id="admin-verifications-list"></div>
+    </section>
+
+    <!-- Announcements Tab -->
+    <section id="atab-announcements" style="display:none;">
+      <div class="card" style="margin-bottom:14px;">
+        <h3 style="margin-bottom:10px;">Publish Announcement</h3>
+        <div class="form-group">
+          <input type="text" id="ann-title" class="form-control" placeholder="Announcement title" />
+        </div>
+        <div class="form-group">
+          <textarea id="ann-body" class="form-control" placeholder="Message visible on the Home discovery feed..."></textarea>
+        </div>
+        <button type="button" id="btn-post-announcement" class="btn btn-primary btn-full btn-sm">Publish Live</button>
+      </div>
+      <div id="admin-announcements-list"></div>
+    </section>
+  </main>
+
+  <div id="admin-denied" class="auth-page" style="display:none; padding-top:96px; text-align:center;">
+    <div class="card">
+      <h2>🔒 Access Restricted</h2>
+      <p style="color:var(--text-muted); margin:10px 0 18px;">
+        This dashboard is restricted to authorized MEETZA administrators.
+      </p>
+      <a href="./home.html" class="btn btn-primary btn-full">Return to Home</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>

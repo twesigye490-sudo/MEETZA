@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6b0f2b" />
+  <title>Chats — MEETZA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/chats.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="./home.html" class="brand-logo">
+      <span class="brand-mark">M</span>
+      <span>Chats</span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="btn-theme-toggle" title="Toggle Theme">◐</button>
+      <a href="./profile.html" class="icon-btn" title="My Profile">👤</a>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="chats-toolbar">
+      <div class="chat-search-box">
+        <span>🔍</span>
+        <input type="search" id="chat-search-input" placeholder="Search conversations..." />
+      </div>
+      <div class="chat-filter-tabs">
+        <button type="button" class="quick-pill active" data-chat-tab="all">All</button>
+        <button type="button" class="quick-pill" data-chat-tab="unread">Unread</button>
+        <button type="button" class="quick-pill" data-chat-tab="favourites">★ Favourites</button>
+        <button type="button" class="quick-pill" data-chat-tab="requests">
+          Requests <span id="req-count-label"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat List / Requests Container -->
+    <section class="chat-list" id="chat-list-container">
+      <div style="padding:16px;">
+        <div class="skeleton" style="height:68px; margin-bottom:10px;"></div>
+        <div class="skeleton" style="height:68px; margin-bottom:10px;"></div>
+        <div class="skeleton" style="height:68px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="./home.html" class="nav-item">
+      <span class="nav-icon">🔥</span>
+      <span>Home</span>
+    </a>
+    <a href="./chats.html" class="nav-item active">
+      <span class="nav-icon">💬</span>
+      <span>Chats</span>
+      <span class="nav-badge" id="nav-chat-badge">0</span>
+    </a>
+    <a href="./updates.html" class="nav-item">
+      <span class="nav-icon">✨</span>
+      <span>Updates</span>
+      <span class="nav-badge" id="nav-updates-badge">0</span>
+    </a>
+    <a href="./premium.html" class="nav-item">
+      <span class="nav-icon">👑</span>
+      <span>Premium</span>
+    </a>
+  </nav>
+
+  <!-- Active Fullscreen Chat Room -->
+  <section class="chat-room-view" id="chat-room-view">
+    <div class="chat-room-header">
+      <button type="button" class="icon-btn" id="btn-close-room" aria-label="Back to chats">←</button>
+      <div class="chat-room-user" id="room-user-header">
+        <img id="room-avatar" src="" alt="User" />
+        <div style="min-width:0;">
+          <div id="room-username" style="font-weight:700; font-size:0.96rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">User</div>
+          <div id="room-status" style="font-size:0.74rem; color:var(--text-muted);">Tap for profile</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="icon-btn" id="btn-voice-call" title="Voice Call">📞</button>
+        <button type="button" class="icon-btn" id="btn-video-call" title="Video Call">📹</button>
+        <button type="button" class="icon-btn" id="btn-room-menu" title="Chat Options">⋮</button>
+      </div>
+    </div>
+
+    <div class="chat-room-messages" id="room-messages"></div>
+
+    <div class="reply-preview-bar" id="reply-preview-bar">
+      <div style="min-width:0;">
+        <strong style="font-size:0.74rem; color:var(--pink);">Replying to:</strong>
+        <div id="reply-preview-text" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:260px;"></div>
+      </div>
+      <button type="button" class="icon-btn" id="btn-cancel-reply" style="width:28px; height:28px;">✕</button>
+    </div>
+
+    <div class="chat-composer">
+      <input type="file" id="chat-media-input" accept="image/*,video/*" style="display:none;" />
+      <button type="button" class="icon-btn" id="btn-attach-media" title="Send Photo or Video">📎</button>
+      <button type="button" class="icon-btn" id="btn-record-voice" title="Record Voice Note">🎤</button>
+      <input type="text" id="chat-msg-input" placeholder="Message..." autocomplete="off" />
+      <button type="button" class="btn btn-primary btn-sm" id="btn-send-msg">➤</button>
+    </div>
+  </section>
+
+  <!-- Message Actions Sheet (React, Reply, Edit, Delete, Info) -->
+  <div class="modal-backdrop" id="msg-action-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Message Options</h3>
+        <button type="button" class="icon-btn" id="close-msg-action">✕</button>
+      </div>
+      <div style="display:flex; justify-content:space-around; font-size:1.6rem; padding:10px 0 18px;" id="reaction-picker">
+        <button type="button" class="icon-btn" data-emoji="❤️">❤️</button>
+        <button type="button" class="icon-btn" data-emoji="😂">😂</button>
+        <button type="button" class="icon-btn" data-emoji="🔥">🔥</button>
+        <button type="button" class="icon-btn" data-emoji="👍">👍</button>
+        <button type="button" class="icon-btn" data-emoji="😢">😢</button>
+      </div>
+      <div id="msg-info-box" style="padding:10px; background:var(--bg-elevated); border-radius:12px; font-size:0.82rem; margin-bottom:14px;"></div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-secondary btn-full" id="act-reply">↩ Reply</button>
+        <button type="button" class="btn btn-secondary btn-full" id="act-edit" style="display:none;">✎ Edit Message</button>
+        <button type="button" class="btn btn-danger btn-full" id="act-delete" style="display:none;">🗑 Delete Message</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Room Options Modal (Favourite, PIN Lock, Block, Report) -->
+  <div class="modal-backdrop" id="room-options-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Conversation Settings</h3>
+        <button type="button" class="icon-btn" id="close-room-options">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn btn-secondary btn-full" id="opt-toggle-fav">★ Toggle Favourite</button>
+        <button type="button" class="btn btn-secondary btn-full" id="opt-toggle-pin">🔒 Lock / Unlock Chat with PIN</button>
+        <button type="button" class="btn btn-secondary btn-full" id="opt-view-profile">👤 View Full Profile</button>
+        <button type="button" class="btn btn-danger btn-full" id="opt-block-user">🚫 Block User</button>
+        <button type="button" class="btn btn-danger btn-full" id="opt-report-user">⚠ Report Conversation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Lock / Unlock Modal -->
+  <div class="modal-backdrop" id="pin-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="pin-modal-title">Enter Chat PIN</h3>
+        <button type="button" class="icon-btn" id="close-pin-modal">✕</button>
+      </div>
+      <p id="pin-modal-desc" style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:12px;"></p>
+      <div class="form-group">
+        <input type="password" inputmode="numeric" maxlength="4" id="chat-pin-input" class="form-control" placeholder="4-digit PIN (e.g. 1234)" />
+      </div>
+      <button type="button" id="btn-confirm-pin" class="btn btn-primary btn-full">Confirm</button>
+    </div>
+  </div>
+
+  <!-- WebRTC Voice & Video Call Overlay -->
+  <div class="call-overlay" id="call-overlay">
+    <div>
+      <span class="pill-tag" id="call-type-badge">Voice Call</span>
+      <h2 id="call-peer-name" style="margin-top:12px;">Connecting...</h2>
+      <p id="call-status-text" style="opacity:0.8; font-size:0.88rem; margin-top:4px;">Signaling via Meetza Realtime...</p>
+    </div>
+
+    <div class="call-video-grid" id="call-video-grid">
+      <video id="remote-video" class="call-video-remote" autoplay playsinline></video>
+      <video id="local-video" class="call-video-local" autoplay muted playsinline></video>
+    </div>
+
+    <div style="max-width:340px; font-size:0.75rem; opacity:0.72; padding:8px 12px; background:rgba(255,255,255,0.08); border-radius:12px;">
+      Free-tier peer-to-peer WebRTC calling uses public STUN signaling. Some strict mobile carrier networks may require a TURN server for full connectivity.
+    </div>
+
+    <div class="call-controls">
+      <button type="button" class="call-btn call-mute" id="btn-call-mute" title="Mute">🎙️</button>
+      <button type="button" class="call-btn call-end" id="btn-call-end" title="End Call">📵</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase.js"></script>
+  <script src="./js/chats.js"></script>
+</body>
+</html>
