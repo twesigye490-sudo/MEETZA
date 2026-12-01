@@ -7,34 +7,33 @@
   const cfg = window.MEETZA_CONFIG;
   let sbClient = null;
 
-  // Initialize Supabase Client safely
-  function initSupabase() {
-    if (sbClient) return sbClient;
-
-    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-      console.error('Supabase JS CDN failed to load.');
-      return null;
-    }
-
-    if (
-      !cfg.SUPABASE_URL ||
-      cfg.SUPABASE_URL.includes('YOUR_SUPABASE') ||
-      !cfg.SUPABASE_ANON_KEY ||
-      cfg.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE')
-    ) {
-      console.warn('Meetza: Please add your Supabase URL and Anon Key inside js/config.js');
-      return null;
-    }
-
-    sbClient = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
-    });
-    return sbClient;
+function initSupabase() {
+  if (sbClient) return sbClient;
+  
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    showToast('Supabase internet library failed to load. Check data/ad-blocker.', 'error', 6000);
+    return null;
   }
+  
+  if (!cfg || !cfg.SUPABASE_URL || cfg.SUPABASE_URL.includes('YOUR_SUPABASE')) {
+    showToast('js/config.js on GitHub still has placeholder URL or is cached.', 'error', 6000);
+    return null;
+  }
+  
+  if (!cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE')) {
+    showToast('js/config.js on GitHub still has placeholder Key.', 'error', 6000);
+    return null;
+  }
+  
+  sbClient = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  });
+  return sbClient;
+}
 
   // XSS Protection: Always sanitize user-generated text before inserting into HTML
   function escapeHtml(text) {
