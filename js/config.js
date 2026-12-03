@@ -39,9 +39,9 @@ window.MEETZA_CONFIG = {
     TITLE: 'Founder & Creator of Meetza',
     PHOTO_PATH: './assets/image2.jpg',
     BIO: 'Passionate builder and innovator from Uganda creating safe, meaningful, and modern digital spaces for people across East Africa and the world to connect.',
-    WHATSAPP_NUMBER: '256700000000', // Digits only with country code (e.g. 2567XXXXXXXX)
+    WHATSAPP_NUMBER: '256793467236', // Digits only with country code (e.g. 2567XXXXXXXX)
     WHATSAPP_DEFAULT_TEXT: 'Hello! I am reaching out from the Meetza app.',
-    EMAIL: 'your-email@example.com',
+    EMAIL: 'twesigye490@gmail.com',
     FACEBOOK_URL: 'https://facebook.com/your-profile',
     TIKTOK_URL: 'https://tiktok.com/@your-handle',
     INSTAGRAM_URL: 'https://instagram.com/your-handle',
